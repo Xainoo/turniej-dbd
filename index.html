@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBD Tournament Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 DBD Tournament Manager</h1>
+            <p class="subtitle">Manage your Dead by Daylight tournament with ease</p>
+        </header>
+
+        <div class="controls">
+            <button id="addPlayerBtn" class="btn btn-primary">+ Add Player</button>
+            <button id="resetDataBtn" class="btn btn-danger">Reset All Data</button>
+            <button id="toggleViewBtn" class="btn btn-secondary">Switch to Ladder</button>
+        </div>
+
+        <!-- Group Phase View -->
+        <section id="groupPhaseView" class="view-section active">
+            <h2>Group Phase</h2>
+            <div class="stats-summary">
+                <div class="stat-card">
+                    <span class="stat-label">Total Players</span>
+                    <span class="stat-value" id="totalPlayers">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Max Players</span>
+                    <span class="stat-value">20</span>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table id="groupPhaseTable">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player Name</th>
+                            <th>Points</th>
+                            <th>Wins</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="groupPhaseBody">
+                        <!-- Players will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Ladder/Bracket View -->
+        <section id="ladderView" class="view-section">
+            <h2>Tournament Ladder</h2>
+            <p class="info-text">Top 16 players advance to the bracket (sorted by points)</p>
+            
+            <div class="bracket-container">
+                <!-- Round of 16 -->
+                <div class="bracket-round">
+                    <h3>Round of 16</h3>
+                    <div class="matches" id="round16">
+                        <!-- Matches will be generated here -->
+                    </div>
+                </div>
+
+                <!-- Quarter Finals -->
+                <div class="bracket-round">
+                    <h3>Quarter Finals</h3>
+                    <div class="matches" id="quarterfinals">
+                        <!-- Matches will be generated here -->
+                    </div>
+                </div>
+
+                <!-- Semi Finals -->
+                <div class="bracket-round">
+                    <h3>Semi Finals</h3>
+                    <div class="matches" id="semifinals">
+                        <!-- Matches will be generated here -->
+                    </div>
+                </div>
+
+                <!-- Finals -->
+                <div class="bracket-round">
+                    <h3>Finals</h3>
+                    <div class="matches" id="finals">
+                        <!-- Matches will be generated here -->
+                    </div>
+                </div>
+
+                <!-- Winner -->
+                <div class="bracket-round">
+                    <h3>Champion</h3>
+                    <div class="matches" id="winner">
+                        <!-- Winner will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Add/Edit Player Modal -->
+    <div id="playerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Add New Player</h2>
+            <form id="playerForm">
+                <div class="form-group">
+                    <label for="playerName">Player Name</label>
+                    <input type="text" id="playerName" name="playerName" required maxlength="30">
+                </div>
+                <div class="form-group">
+                    <label for="playerPoints">Points</label>
+                    <input type="number" id="playerPoints" name="playerPoints" value="0" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="playerWins">Wins</label>
+                    <input type="number" id="playerWins" name="playerWins" value="0" min="0">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Player</button>
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
